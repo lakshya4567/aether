@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeNet — Project Foundation Document</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --primary: #14b8a6;
+    --primary-dark: #0d9488;
+    --primary-light: #042f2e;
+    --accent: #fbbf24;
+    --bg: #0f1419;
+    --surface: #1a1f2e;
+    --text: #e4e6eb;
+    --text-muted: #8b949e;
+    --border: #2d3748;
+    --sidebar-width: 280px;
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 24px 0;
+    z-index: 100;
+  }
+
+  .sidebar-header {
+    padding: 0 24px 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .sidebar-subtitle {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .nav-list { list-style: none; }
+
+  .nav-list a {
+    display: block;
+    padding: 8px 24px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .nav-list a:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .nav-list a.active {
+    color: var(--primary);
+    background: var(--primary-light);
+    border-left-color: var(--primary);
+    font-weight: 600;
+  }
+
+  .nav-list .sub {
+    padding-left: 40px;
+    font-size: 13px;
+  }
+
+  /* ===== MAIN ===== */
+  .main {
+    margin-left: var(--sidebar-width);
+    padding: 40px 60px 80px;
+    max-width: 1100px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #065f46 100%);
+    color: white;
+    padding: 48px;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero h1 {
+    font-size: 40px;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .hero .tagline {
+    font-size: 20px;
+    opacity: 0.95;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .hero .meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  .hero .meta span {
+    background: rgba(255,255,255,0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  section {
+    background: var(--surface);
+    padding: 32px 36px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+  }
+
+  h2 {
+    font-size: 26px;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  h3 {
+    font-size: 19px;
+    color: var(--primary);
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+
+  p { margin-bottom: 12px; }
+
+  ul, ol {
+    margin: 12px 0 16px 24px;
+  }
+
+  li { margin-bottom: 6px; }
+
+  .example {
+    background: rgba(251, 191, 36, 0.1);
+    border-left: 4px solid var(--accent);
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-size: 14.5px;
+  }
+
+  .example strong { color: var(--accent); }
+
+  .note {
+    background: rgba(59, 130, 246, 0.1);
+    border-left: 4px solid #3b82f6;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-size: 14.5px;
+  }
+
+  .future {
+    background: rgba(168, 85, 247, 0.1);
+    border-left: 4px solid #a855f7;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-size: 14.5px;
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .principle {
+    background: var(--primary-light);
+    padding: 14px 18px;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+    font-size: 14.5px;
+  }
+
+  .principle strong { color: var(--primary); }
+
+  .final-def {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(245, 158, 11, 0.1) 100%);
+    padding: 24px 28px;
+    border-radius: 12px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    border: 2px solid var(--accent);
+    margin-top: 16px;
+  }
+
+  .version-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+  }
+
+  /* ===== MOBILE ===== */
+  .menu-toggle {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 200;
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  @media (max-width: 900px) {
+    .menu-toggle { display: block; }
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      box-shadow: 2px 0 20px rgba(0,0,0,0.5);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .main {
+      margin-left: 0;
+      padding: 80px 20px 60px;
+    }
+    .hero { padding: 32px 24px; }
+    .hero h1 { font-size: 30px; }
+    section { padding: 24px 20px; }
+  }
+
+  /* scrollbar */
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-track { background: var(--bg); }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  .sidebar::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">Trade<span>Net</span></div>
+    <div class="sidebar-subtitle">Foundation v1.0</div>
+  </div>
+  <ul class="nav-list">
+    <li><a href="#overview">1. Project Overview</a></li>
+    <li><a href="#vision">2. Vision</a></li>
+    <li><a href="#audience">3. Target Audience</a></li>
+    <li><a href="#systems">4. Core Platform Systems</a></li>
+    <li><a href="#exchange" class="sub">4.1 Direct Exchange</a></li>
+    <li><a href="#cash" class="sub">4.2 Cash Transactions</a></li>
+    <li><a href="#prod-cash" class="sub">4.3 Product + Cash</a></li>
+    <li><a href="#credits" class="sub">4.4 Trade Credits</a></li>
+    <li><a href="#girvi" class="sub">4.5 Asset Loans — Girvi</a></li>
+    <li><a href="#listings">5. Product Listings</a></li>
+    <li><a href="#categories" class="sub">5.1 Categories</a></li>
+    <li><a href="#duration" class="sub">5.2 Duration</a></li>
+    <li><a href="#quantities" class="sub">5.3 Quantities</a></li>
+    <li><a href="#valuation">6. Product Valuation</a></li>
+    <li><a href="#auction">7. Auction System</a></li>
+    <li><a href="#payments">8. Payments & Revenue</a></li>
+    <li><a href="#accounts">9. User Accounts</a></li>
+    <li><a href="#trust">10. Trust & Disputes</a></li>
+    <li><a href="#delivery">11. Delivery System</a></li>
+    <li><a href="#initial">12. Initial Website</a></li>
+    <li><a href="#expansion">13. Future Expansion</a></li>
+    <li><a href="#principles">14. Core Principles</a></li>
+    <li><a href="#final">Final Definition</a></li>
+  </ul>
+</aside>
+
+<main class="main">
+
+  <div class="hero">
+    <h1>TRADENET</h1>
+    <div class="tagline">"Don't just buy. Trade it."</div>
+    <div class="meta">
+      <span>📄 Project Foundation Document</span>
+      <span>🔖 Version 1.0</span>
+      <span>🟢 Initial Foundation</span>
+    </div>
+  </div>
+
+  <section id="overview">
+    <h2>1. Project Overview <span class="version-badge">v1.0</span></h2>
+    <p>TradeNet is an exchange marketplace designed for individuals and businesses.</p>
+    <p>Its central idea is to allow people to use the value of things they already own to obtain things they actually need.</p>
+    <p>Unlike conventional marketplaces that primarily focus on buying and selling, TradeNet will support:</p>
+    <ul>
+      <li>Direct product exchanges</li>
+      <li>Cash purchases</li>
+      <li>Combined product-and-cash transactions</li>
+      <li>Platform credits</li>
+      <li>Auctions</li>
+    </ul>
+    <div class="future">🔮 <strong>Future:</strong> TradeNet also aims to connect users with financial institutions for asset-backed loans (Girvi).</div>
+  </section>
+
+  <section id="vision">
+    <h2>2. Vision</h2>
+    <p>Build an open exchange ecosystem where existing assets can create new opportunities for individuals and businesses.</p>
+  </section>
+
+  <section id="audience">
+    <h2>3. Target Audience</h2>
+    <p>TradeNet is intended for a broad audience:</p>
+    <ul>
+      <li>Individuals</li>
+      <li>Students and households</li>
+      <li>Small businesses</li>
+      <li>Shop owners and traders</li>
+      <li>Startups</li>
+      <li>Larger businesses and organisations</li>
+    </ul>
+    <p>The platform will support both <strong>individual</strong> and <strong>business</strong> accounts.</p>
+  </section>
+
+  <section id="systems">
+    <h2>4. Core Platform Systems</h2>
+
+    <h3 id="exchange">4.1 Direct Exchange</h3>
+    <p>Users can exchange products directly.</p>
+    <div class="example"><strong>Example:</strong> A person exchanges a bicycle for another person's laptop.</div>
+
+    <h3 id="cash">4.2 Cash Transactions</h3>
+    <p>Users can purchase listed products using money.</p>
+
+    <h3 id="prod-cash">4.3 Product + Cash Transactions</h3>
+    <p>Users can combine a product with additional cash to complete a transaction.</p>
+    <div class="example"><strong>Example:</strong> A bicycle plus ₹2,000 in exchange for a laptop.</div>
+
+    <h3 id="credits">4.4 Trade Credits</h3>
+    <p>TradeNet will have a platform-based credit system.</p>
+    <p>Users will eventually be able to use credits as an additional way to participate in exchanges.</p>
+    <div class="note">ℹ️ The exact rules for earning, spending, transferring and redeeming credits remain to be defined.</div>
+
+    <h3 id="girvi">4.5 Asset Loans — Girvi</h3>
+    <p>TradeNet aims to connect users with a network of banks and regulated financial institutions.</p>
+    <p>Users may submit different types of assets for evaluation. A connected lender will decide:</p>
+    <ul>
+      <li>Whether the asset is eligible</li>
+      <li>How the asset is valued</li>
+      <li>Whether a loan is approved</li>
+      <li>The loan amount and terms</li>
+      <li>How the pledged asset is securely held and returned</li>
+    </ul>
+    <div class="note">ℹ️ TradeNet will act as the connection platform, not independently approve or issue loans.</div>
+    <div class="future">🔮 This is a future development phase.</div>
+  </section>
+
+  <section id="listings">
+    <h2>5. Product Listings</h2>
+    <p>Users will be able to:</p>
+    <ul>
+      <li>Create product listings</li>
+      <li>Upload product images</li>
+      <li>Add descriptions and categories</li>
+      <li>Set suggested asking values</li>
+      <li>Edit and remove listings</li>
+      <li>Renew expired listings</li>
+    </ul>
+
+    <h3 id="categories">5.1 Product Categories</h3>
+    <p>TradeNet will support a broad range of legal and permitted product categories, including:</p>
+    <ul>
+      <li>Electronics</li>
+      <li>Furniture</li>
+      <li>Vehicles</li>
+      <li>Books and stationery</li>
+      <li>Clothing and accessories</li>
+      <li>Machinery and equipment</li>
+      <li>Other permitted products</li>
+    </ul>
+    <p>Restricted and prohibited items will be governed by platform policies.</p>
+
+    <h3 id="duration">5.2 Listing Duration</h3>
+    <p>Listings will have a defined expiry period.</p>
+    <p>Owners can renew expired listings instead of creating them again.</p>
+
+    <h3 id="quantities">5.3 Listing Quantities</h3>
+    <p>Both single-item and bulk-quantity listings will be supported.</p>
+    <div class="example"><strong>Example:</strong> An individual can list one laptop, while a business can list 50 chairs.</div>
+  </section>
+
+  <section id="valuation">
+    <h2>6. Product Valuation</h2>
+    <p>TradeNet will use a negotiation-based valuation system.</p>
+    <ul>
+      <li>Owners provide suggested asking values</li>
+      <li>Interested users can make offers</li>
+      <li>Buyers and sellers negotiate</li>
+      <li>Both parties agree on the final transaction value</li>
+      <li>TradeNet records the agreed value</li>
+    </ul>
+    <p>TradeNet will <strong>not</strong> force a single fixed value on every product.</p>
+    <div class="note">ℹ️ An agreed value will not automatically represent the product's independently verified market value.</div>
+  </section>
+
+  <section id="auction">
+    <h2>7. Auction System</h2>
+    <p>TradeNet will support two listing modes:</p>
+    <ol>
+      <li>Normal Listing</li>
+      <li>Auction Listing</li>
+    </ol>
+
+    <h3>7.1 Auction Bidding</h3>
+    <p>Users can submit:</p>
+    <ul>
+      <li>Cash bids</li>
+      <li>Product-based bids</li>
+      <li>Product + cash bids</li>
+    </ul>
+    <p>Multiple users can compete for the same listing.</p>
+
+    <h3>7.2 Winner Selection</h3>
+    <ul>
+      <li>The listing owner selects the offer they consider most suitable</li>
+      <li>The highest monetary offer does not automatically have to win</li>
+      <li>Owners can reject all bids</li>
+    </ul>
+
+    <h3>7.3 Auction Duration</h3>
+    <p>Owners will choose from predefined auction durations.</p>
+    <p>The proposed maximum duration is <strong>14 days</strong>.</p>
+
+    <h3>7.4 Early Closure</h3>
+    <p>Owners can end auctions early when they receive an offer they are satisfied with.</p>
+
+    <h3>7.5 Bid Rules</h3>
+    <ul>
+      <li>Submitted bids cannot normally be withdrawn</li>
+      <li>Bidders can increase their existing bids</li>
+      <li>Decreasing bids is not permitted</li>
+      <li>Bid updates are recorded</li>
+    </ul>
+
+    <h3>7.6 Auction Visibility</h3>
+    <p>The initial design will use <strong>public auctions</strong>.</p>
+    <p>Other users can see competing bids, offer details and bidder identities.</p>
+
+    <h3>7.7 Winner Default and Penalties</h3>
+    <p>If a winning bidder refuses or fails to complete an agreed transaction without a valid reason:</p>
+    <ul>
+      <li>TradeNet investigates the incident</li>
+      <li>A penalty of at least <strong>5%</strong> of the winning bid's agreed value may apply</li>
+      <li>TradeNet determines the penalty based on the severity of the violation</li>
+      <li>The account may face temporary restrictions</li>
+      <li>The deal may be offered to the next suitable bidder</li>
+    </ul>
+    <div class="note">ℹ️ A review and appeal process will be established before launch.</div>
+  </section>
+
+  <section id="payments">
+    <h2>8. Payments and Revenue Model</h2>
+    <p>TradeNet plans to provide integrated payments through an appropriate payment provider.</p>
+
+    <h3>8.1 Revenue Sources</h3>
+    <p>TradeNet will earn revenue through:</p>
+    <ol>
+      <li>Listing fees</li>
+      <li>Successful transaction fees</li>
+    </ol>
+
+    <h3>8.2 Listing Fees</h3>
+    <p>Listing fees will vary depending on product category.</p>
+    <div class="note">ℹ️ The exact amounts will be determined later.</div>
+
+    <h3>8.3 Transaction Fees</h3>
+    <p>Transaction fees will also vary by product category.</p>
+    <p>Both parties will share the transaction fee equally in two-party exchanges.</p>
+
+    <h3>8.4 Fee Transparency</h3>
+    <p>Users must see applicable charges before publishing listings or confirming transactions.</p>
+
+    <h3>8.5 Cancellation Policy</h3>
+    <p>The current proposed policy is that collected transaction fees are <strong>not refunded</strong> when a user cancels an agreed deal.</p>
+    <p>Exceptions for platform errors, fraud and failed payments will be defined in the final policy.</p>
+  </section>
+
+  <section id="accounts">
+    <h2>9. User Accounts and Verification</h2>
+    <p>Anyone can register on TradeNet.</p>
+    <ul>
+      <li>Initial registration will support basic email or phone verification</li>
+      <li>Additional identity verification will be required for certain higher-value or higher-risk activities</li>
+      <li>Business accounts may require business-related verification</li>
+      <li>Financial services will follow the requirements of the connected financial institution</li>
+    </ul>
+  </section>
+
+  <section id="trust">
+    <h2>10. Trust and Dispute Resolution</h2>
+    <p>TradeNet will investigate reported disputes. Examples include:</p>
+    <ul>
+      <li>Products not matching their descriptions</li>
+      <li>Incorrect or misleading listings</li>
+      <li>Failure to complete transactions</li>
+      <li>Fraudulent activity</li>
+    </ul>
+    <p>Both parties will have an opportunity to provide evidence.</p>
+    <p>TradeNet will establish formal refund, buyer-protection and dispute-resolution policies.</p>
+  </section>
+
+  <section id="delivery">
+    <h2>11. Delivery System</h2>
+    <p>TradeNet will <strong>not</strong> operate its own delivery fleet.</p>
+    <p>The future platform will integrate with third-party logistics providers through their APIs.</p>
+    <p>Potential integration partners include logistics companies such as <strong>Delhivery</strong>.</p>
+    <p>Expected capabilities:</p>
+    <ul>
+      <li>Delivery partner selection</li>
+      <li>Shipping price calculation</li>
+      <li>Shipment booking</li>
+      <li>Pickup and delivery tracking</li>
+      <li>Delivery status updates</li>
+    </ul>
+    <p>The delivery provider will handle physical transportation.</p>
+  </section>
+
+  <section id="initial">
+    <h2>12. Initial Website Development</h2>
+    <p>The first website will focus on the central marketplace experience.</p>
+    <p>Expected initial capabilities:</p>
+    <ol>
+      <li>Registration and login</li>
+      <li>Individual and business profiles</li>
+      <li>Product listings</li>
+      <li>Product categories</li>
+      <li>Search and discovery</li>
+      <li>Normal listing mode</li>
+      <li>Auction listing mode</li>
+      <li>Exchange offers</li>
+      <li>Negotiation</li>
+      <li>Deal confirmation</li>
+      <li>Basic transaction records</li>
+    </ol>
+    <div class="future">🔮 Trade Credits, integrated financial services and advanced integrations can be developed in later phases.</div>
+  </section>
+
+  <section id="expansion">
+    <h2>13. Future Expansion</h2>
+    <p>TradeNet's long-term expansion may include:</p>
+    <ul>
+      <li>Advanced Trade Credits</li>
+      <li>Integrated payment infrastructure</li>
+      <li>Multiple logistics provider integrations</li>
+      <li>Bank and financial institution network</li>
+      <li>Asset-backed lending</li>
+      <li>Advanced business exchange features</li>
+      <li>Wider geographical expansion</li>
+    </ul>
+  </section>
+
+  <section id="principles">
+    <h2>14. Core Principles</h2>
+    <p>TradeNet will be built around these principles:</p>
+    <div class="principles-grid">
+      <div class="principle"><strong>1.</strong> Make existing assets more useful.</div>
+      <div class="principle"><strong>2.</strong> Give individuals and businesses more ways to exchange value.</div>
+      <div class="principle"><strong>3.</strong> Support flexible transactions.</div>
+      <div class="principle"><strong>4.</strong> Make negotiations transparent.</div>
+      <div class="principle"><strong>5.</strong> Build trust between users.</div>
+      <div class="principle"><strong>6.</strong> Keep platform charges transparent.</div>
+      <div class="principle"><strong>7.</strong> Expand through integrations rather than operating every service independently.</div>
+    </div>
+  </section>
+
+  <section id="final">
+    <h2>Final Project Definition</h2>
+    <div class="final-def">
+      <strong>TradeNet</strong> is a multi-purpose exchange marketplace that enables individuals and businesses to trade, buy, sell and exchange the value of their assets through direct exchanges, cash transactions, Trade Credits and auctions, with future connections to financial institutions and logistics providers.
+    </div>
+    <p style="text-align:center; margin-top:24px; color:var(--text-muted); font-size:14px;">
+      — End of Foundation Document — Version 1.0 —
+    </p>
+  </section>
+
+</main>
+
+<script>
+  // Active section highlighting on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-list a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Close mobile sidebar on link click
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 900) {
+        document.querySelector('.sidebar').classList.remove('open');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
