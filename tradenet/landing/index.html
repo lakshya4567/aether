@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeNet — Trade More. Own More.</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --yellow: #f5e900;
+  --yellow-hover: #e0d500;
+  --black: #0a0a0a;
+  --white: #f4f4f0;
+  --gray: #888;
+  --border: #d1d1d1;
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { 
+  scroll-behavior: smooth; 
+  scroll-padding-top: 78px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--black);
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Premium subtle noise texture overlay */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Scroll Animation Base Class */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* NAV */
+nav {
+  height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #222;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 26px;
+  letter-spacing: -1.5px;
+  color: white;
+}
+
+.logo span { color: var(--yellow); }
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--yellow);
+  transition: var(--transition);
+}
+
+.nav-links a:hover { color: var(--yellow); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 13px 22px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--black);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+  transition: var(--transition);
+  letter-spacing: 0.5px;
+}
+
+.nav-actions .btn {
+  color: white;
+  border-color: rgba(255,255,255,0.3);
+}
+
+.nav-actions .btn:hover {
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 233, 0, 0.2);
+}
+
+.nav-actions .btn-black {
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+}
+
+.nav-actions .btn-black:hover {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 6px;
+  padding: 5px;
+}
+.mobile-menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  transition: var(--transition);
+}
+
+/* HERO */
+.hero {
+  padding: 95px 7% 85px;
+  background: var(--yellow);
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 50px;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dot pattern for hero background */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(var(--black) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.hero > div {
+  position: relative;
+  z-index: 2;
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+.hero-visual {
+  position: relative;
+  background: var(--black);
+  min-height: 390px;
+  padding: 40px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #333;
+  border-radius: 4px;
+  overflow: hidden;
+  z-index: 2;
+  animation: slideUp 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.hero-visual::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(245, 233, 0, 0.08) 0%, transparent 60%);
+  animation: pulse 8s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tag::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 2px;
+  background: black;
+  margin-right: 12px;
+}
+
+.hero h1 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(55px, 7vw, 100px);
+  line-height: 0.95;
+  letter-spacing: -4px;
+  max-width: 650px;
+  text-wrap: balance;
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 2px black;
+  display: block;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 470px;
+  margin: 28px 0 32px;
+  color: rgba(0,0,0,0.8);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-buttons .btn {
+  font-size: 14px;
+  padding: 15px 28px;
+}
+
+.visual-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+.visual-header {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #666;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+}
+.visual-header::before { content: '● LIVE'; color: var(--yellow); font-weight: 700; }
+
+.big-text {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.1;
+  color: white;
+  text-wrap: balance;
+}
+
+.big-text span {
+  color: var(--yellow);
+  display: block;
+  margin-left: 10px;
+}
+
+.visual-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #666;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  letter-spacing: 1px;
+}
+.visual-footer span:first-child::before { content: 'SYS.READY'; color: #4ade80; font-weight: 600; }
+.visual-footer span:last-child::before { content: 'V.2.0.4'; }
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--black);
+  color: white;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+}
+
+.stat {
+  padding: 40px 30px;
+  border-right: 1px solid #222;
+  transition: var(--transition);
+}
+
+.stat:hover {
+  background: #111;
+}
+
+.stat:last-child { border-right: none; }
+
+.stat h2 {
+  font-family: 'Archivo Black', sans-serif;
+  color: var(--yellow);
+  font-size: 38px;
+  letter-spacing: -1px;
+}
+
+.stat p {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* SECTIONS */
+.section {
+  padding: 100px 7%;
+}
+
+.section-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--gray);
+}
+
+.section-heading {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(35px, 5vw, 62px);
+  letter-spacing: -2px;
+  max-width: 650px;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.section-heading span { color: #c9bd00; }
+
+/* FEATURES GRID */
+.feature-grid {
+  margin-top: 55px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.feature {
+  padding: 35px;
+  min-height: 280px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.feature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--yellow);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 0;
+}
+
+.feature:hover::before {
+  transform: translateY(0);
+}
+
+.feature > * {
+  position: relative;
+  z-index: 1;
+  transition: var(--transition);
+}
+
+.feature:hover {
+  border-color: var(--black);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.feature:hover p {
+  color: var(--black);
+}
+
+.feature .number {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gray);
+}
+.feature:hover .number { color: var(--black); }
+
+.feature .emoji {
+  font-size: 38px;
+  margin: 30px 0 20px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.feature:hover .emoji { transform: scale(1.1); }
+
+.feature h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.feature p {
+  color: #666;
+  line-height: 1.7;
+  font-size: 14px;
+  margin-top: auto;
+}
+
+/* HOW IT WORKS */
+.how {
+  background: var(--black);
+  color: white;
+}
+
+.how .section-label { color: var(--yellow); }
+.how .section-heading { color: white; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 55px;
+  gap: 40px;
+  position: relative;
+}
+
+/* Connecting line for desktop */
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 35px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--yellow) 0%, #333 50%, var(--yellow) 100%);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.step {
+  border-top: 3px solid var(--yellow);
+  padding: 30px 25px 20px 0;
+  position: relative;
+  z-index: 1;
+  background: var(--black);
+  transition: var(--transition);
+}
+
+.step:hover {
+  transform: translateY(-5px);
+}
+
+.step .num {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 55px;
+  color: var(--yellow);
+  line-height: 1;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.step h3 {
+  font-size: 22px;
+  margin: 15px 0;
+  font-weight: 700;
+}
+
+.step p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+/* CREDIT SECTION */
+.credit-section {
+  background: var(--yellow);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 100px 7%;
+}
+
+.credit-section h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(40px, 5vw, 65px);
+  line-height: 1;
+  letter-spacing: -3px;
+  text-wrap: balance;
+}
+
+.credit-section p {
+  margin-top: 22px;
+  line-height: 1.8;
+  max-width: 430px;
+  font-size: 16px;
+  color: rgba(0,0,0,0.8);
+}
+
+.credit-display {
+  background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+  color: white;
+  padding: 45px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  transition: var(--transition);
+}
+
+.credit-display:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.credit-display::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+}
+
+.credit-display small {
+  color: #888;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.credit-display h3 {
+  font-family: 'Archivo Black', sans-serif;
+  color: var(--yellow);
+  font-size: 55px;
+  margin: 25px 0;
+  letter-spacing: -2px;
+}
+
+.credit-display .line {
+  border-top: 1px solid #333;
+  padding-top: 25px;
+  font-size: 14px;
+  color: #aaa;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  padding: 120px 7%;
+  background: var(--white);
+  position: relative;
+}
+
+.cta h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(40px, 6vw, 75px);
+  line-height: 1;
+  letter-spacing: -3px;
+  max-width: 750px;
+  margin: 0 auto 25px;
+  text-wrap: balance;
+}
+
+.cta p {
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 18px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta .btn-black {
+  font-size: 16px;
+  padding: 18px 36px;
+  border-radius: 2px;
+}
+
+.cta .btn-black:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(245, 233, 0, 0.4);
+}
+
+/* FOOTER */
+footer {
+  padding: 50px 7%;
+  background: var(--black);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-top: 1px solid #222;
+}
+
+footer p {
+  font-size: 13px;
+  color: #888;
+  font-weight: 500;
+}
+
+footer .logo { color: white; }
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .mobile-menu-btn { display: flex; }
+  
+  .nav-links {
+    position: absolute;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    background: var(--black);
+    flex-direction: column;
+    padding: 30px 7%;
+    gap: 25px;
+    border-bottom: 1px solid #333;
+    transform: translateY(-150%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  
+  .nav-links.active {
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    font-size: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+  }
+
+  .hero { 
+    grid-template-columns: 1fr; 
+    padding-top: 65px; 
+    gap: 40px;
+    min-height: auto;
+  }
+  
+  .hero h1 { letter-spacing: -3px; }
+  
+  .stats { grid-template-columns: 1fr; }
+  .stat { 
+    padding: 30px 7%; 
+    border-right: none; 
+    border-bottom: 1px solid #222; 
+  }
+  .stat:last-child { border-bottom: none; }
+  
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+  
+  .steps { 
+    grid-template-columns: 1fr; 
+    gap: 30px; 
+  }
+  .steps::before { display: none; }
+  .step { border-top: none; border-left: 3px solid var(--yellow); padding: 20px 0 20px 25px; }
+  
+  .credit-section { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media(max-width: 600px) {
+  .nav-actions .btn { padding: 10px 16px; font-size: 12px; }
+  .logo { font-size: 22px; }
+  .hero-visual { min-height: 320px; padding: 30px; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .section { padding: 70px 6%; }
+  .credit-section { padding: 70px 6%; }
+  .cta { padding: 80px 6%; }
+  footer { flex-direction: column; text-align: center; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">TRADE<span>NET</span></div>
+
+  <div class="nav-links" id="nav-links">
+    <a href="#about">ABOUT</a>
+    <a href="#features">FEATURES</a>
+    <a href="#how">HOW IT WORKS</a>
+  </div>
+
+  <div class="nav-actions">
+    <a href="#how" class="btn">EXPLORE</a>
+    <a href="#join" class="btn btn-black">GET STARTED ↗</a>
+  </div>
+
+  <button class="mobile-menu-btn" id="menu-btn" aria-label="Toggle navigation menu">
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="tag">THE FUTURE OF EXCHANGE</div>
+
+    <h1>
+      DON'T JUST BUY<br>
+      <span>TRADE IT</span>
+    </h1>
+
+    <p>
+      Your unused stuff has value Exchange what you own,
+      discover what you need, and unlock a smarter way
+      to trade with TradeNet
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#join" class="btn btn-black">START TRADING ↗</a>
+      <a href="#about" class="btn">DISCOVER MORE ↓</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-content">
+        <div class="visual-header"></div>
+        
+        <div class="big-text">
+            TRADE<br>
+            <span>MORE</span>
+            OWN<br>
+            <span>MORE</span>
+        </div>
+
+        <div class="visual-footer">
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats animate-on-scroll">
+  <div class="stat">
+    <h2>01</h2>
+    <p>ONE PLATFORM</p>
+  </div>
+  <div class="stat">
+    <h2>∞</h2>
+    <p>POSSIBILITIES TO EXCHANGE</p>
+  </div>
+  <div class="stat">
+    <h2>0 WASTE</h2>
+    <p>MORE VALUE FROM YOUR STUFF</p>
+  </div>
+</section>
+
+<section class="section animate-on-scroll" id="about">
+  <div class="section-label">/ WHAT IS TRADENET?</div>
+  <h2 class="section-heading">
+    YOUR STUFF HAS VALUE<br>
+    <span>MAKE IT COUNT</span>
+  </h2>
+
+  <p style="max-width:600px;color:#666;line-height:1.8;margin-top:22px; font-size: 17px;">
+    TradeNet is a new-age exchange ecosystem where people
+    can trade products, use platform credits, add cash to
+    deals, and unlock financial opportunities using their assets
+  </p>
+</section>
+
+<section class="section animate-on-scroll" id="features" style="padding-top:0">
+  <div class="feature-grid">
+
+    <div class="feature">
+      <div class="number">01 / BARTER</div>
+      <div class="emoji">⇄</div>
+      <h3>Direct Exchange</h3>
+      <p>Exchange your old products for something you actually need No cash required when both sides agree</p>
+    </div>
+
+    <div class="feature">
+      <div class="number">02 / CREDITS</div>
+      <div class="emoji">◈</div>
+      <h3>Trade Credits</h3>
+      <p>Sell your items and earn TradeNet credits Use those credits to get products from other users</p>
+    </div>
+
+    <div class="feature">
+      <div class="number">03 / HYBRID</div>
+      <div class="emoji">＋</div>
+      <h3>Trade + Cash</h3>
+      <p>Not every trade has to be equal. Combine your product with cash to complete a deal</p>
+    </div>
+
+    <div class="feature">
+      <div class="number">04 / ASSET LOANS</div>
+      <div class="emoji">₹</div>
+      <h3>Asset-backed Loans</h3>
+      <p>Eligible users can access loans against accepted assets, subject to valuation and repayment terms.</p>
+    </div>
+
+    <div class="feature">
+      <div class="number">05 / MARKETPLACE</div>
+      <div class="emoji">⌕</div>
+      <h3>Discover Products</h3>
+      <p>Explore products listed by people around you and find things that match your needs.</p>
+    </div>
+
+    <div class="feature">
+      <div class="number">06 / TRUST</div>
+      <div class="emoji">✳</div>
+      <h3>Trusted Trading</h3>
+      <p>Build a reliable exchange community with verified users, transparent listings and transaction records.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section how animate-on-scroll" id="how">
+  <div class="section-label">/ THE PROCESS</div>
+  <h2 class="section-heading">
+    THREE STEPS<br>
+    <span>ENDLESS POSSIBILITIES</span>
+  </h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>LIST YOUR STUFF</h3>
+      <p>Upload your products, add images, set their value and make them available for exchange</p>
+    </div>
+
+    <div class="step">
+      <div class="num">02</div>
+      <h3>FIND YOUR MATCH</h3>
+      <p>Explore listings, negotiate exchanges, or use your TradeNet credits to get what you want</p>
+    </div>
+
+    <div class="step">
+      <div class="num">03</div>
+      <h3>MAKE THE DEAL</h3>
+      <p>Confirm the exchange, complete the transaction and give your unused stuff a new purpose</p>
+    </div>
+  </div>
+</section>
+
+<section class="credit-section animate-on-scroll">
+  <div>
+    <div class="section-label" style="color: rgba(0,0,0,0.6);">/ INTRODUCING TRADENET CREDITS</div>
+    <h2>YOUR MONEY<br>YOUR TRADE<br>YOUR RULES</h2>
+    <p>
+      A smarter way to exchange value. Earn credits by
+      trading your products and spend them on other
+      people's listings within the TradeNet ecosystem
+    </p>
+  </div>
+
+  <div class="credit-display">
+    <small>TRADENET / DIGITAL WALLET</small>
+    <h3>◈ CREDITS</h3>
+    <div class="line">
+      EARN BY EXCHANGING<br><br>
+      SPEND ON WHAT YOU NEED<br><br>
+      EXCHANGE WITHOUT LIMITS*
+    </div>
+    <p style="font-size:11px;color:#666;margin-top:25px; font-style: italic;">
+      *Subject to platform rules and available listings
+    </p>
+  </div>
+</section>
+
+<section class="cta animate-on-scroll" id="join">
+  <div class="section-label">/ READY TO EXCHANGE?</div>
+  <h2>THE NEXT BIG TRADE STARTS WITH YOU</h2>
+  <p>Stop letting unused things sit around. Start giving them value</p>
+  <a href="mailto:hello@tradenet.example" class="btn btn-black">
+    JOIN THE MOVEMENT ↗
+  </a>
+</section>
+
+<footer>
+  <div class="logo">TRADE<span style="color:var(--yellow)">NET</span></div>
+  <p>TRADE MORE OWN MORE © 2026 TRADENET</p>
+  <p>BUILT FOR THE EXCHANGE ECONOMY</p>
+</footer>
+
+<script>
+  // Mobile Menu Toggle
+  const menuBtn = document.getElementById('menu-btn');
+  const navLinks = document.getElementById('nav-links');
+  
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    // Animate hamburger to X
+    const spans = menuBtn.querySelectorAll('span');
+    if (navLinks.classList.contains('active')) {
+      spans[0].style.transform = 'rotate(45deg) translate(5px, 6px)';
+      spans[1].style.transform = 'rotate(-45deg) translate(5px, -6px)';
+    } else {
+      spans[0].style.transform = 'none';
+      spans[1].style.transform = 'none';
+    }
+  });
+
+  // Close mobile menu when clicking a link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      const spans = menuBtn.querySelectorAll('span');
+      spans[0].style.transform = 'none';
+      spans[1].style.transform = 'none';
+    });
+  });
+
+  // Scroll Animation Observer
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target); // Only animate once
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.animate-on-scroll').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
