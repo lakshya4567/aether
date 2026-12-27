@@ -3,774 +3,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
-<meta name="description" content="Aether — We build software for what comes next. VidClips, Matrix, and Core.">
-<title>Aether</title>
-
+<meta name="theme-color" content="#05060b">
+<meta name="description" content="AETHER — Independent software for what comes next. Explore VidClips, Matrix and Core.">
+<meta property="og:title" content="AETHER — Building what comes next">
+<meta property="og:description" content="An independent technology ecosystem exploring intelligent software and digital experiences.">
+<title>AETHER — Building what comes next</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
-
-:root {
-    --bg: #000000;
-    --bg2: #08090b;
-    --surface: rgba(15, 17, 23, 0.85);
-    --surface2: rgba(22, 26, 34, 0.95);
-    --text: #f3f4f6;
-    --muted: #8d929b;
-    --dim: #555b65;
-    --line: rgba(255,255,255,.09);
-    --line2: rgba(255,255,255,.18);
-    --accent: #00ffcc;
-    --accent-blue: #38bdf8;
-    --accent-glow: rgba(0, 255, 204, 0.25);
-    --max: 1400px;
+:root{--bg:#05060b;--ink:#f4f3f8;--muted:#a3a4b2;--dim:#656779;--line:rgba(224,226,255,.14);--blue:#7ba8ff;--violet:#a88bff;--cyan:#9ce9ff;--max:1320px;--mono:"DM Mono",monospace;--sans:"Manrope",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E")}
+::selection{background:#b6c8ff;color:#080910}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,svg{display:block;max-width:100%}
+.container{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
+.mono,.eyebrow{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.eyebrow{color:#a4acc5;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:24px;height:1px;background:linear-gradient(90deg,var(--blue),transparent)}
+.muted{color:var(--muted)}
+.gradient-text{background:linear-gradient(105deg,#f7f7ff 8%,#b6c9ff 48%,#a78bff 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.site{position:relative;z-index:1}
+.nav{position:fixed;z-index:50;inset:0 0 auto;height:82px;display:flex;align-items:center;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(5,6,11,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-color:var(--line)}
+.nav-inner{width:min(var(--max),calc(100% - 64px));margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font:600 13px var(--mono);letter-spacing:.19em}
+.brand-symbol{width:30px;height:30px;color:#d7e0ff;filter:drop-shadow(0 0 10px #7ba8ff70)}
+.nav-links{display:flex;gap:30px;align-items:center;color:#c3c5d1;font-size:11px;letter-spacing:.04em}
+.nav-links a{position:relative;padding:10px 0;transition:color .25s}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:2px;width:100%;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover:after,.nav-links a.active:after{transform:scaleX(1);transform-origin:left}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.account-link,.nav-cta{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:11px 15px;border:1px solid var(--line);transition:.3s}
+.account-link:hover{border-color:#b5c7ff;background:#a9bfff12}
+.nav-cta{background:#e9edff;color:#080a12;border-color:#e9edff}
+.nav-cta:hover{background:#b7c9ff;border-color:#b7c9ff;box-shadow:0 0 28px #8eaaff55}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);width:42px;height:42px;align-items:center;justify-content:center}
+.menu-toggle span,.menu-toggle:before,.menu-toggle:after{content:"";width:16px;height:1px;background:#fff;position:absolute;transition:.25s}
+.menu-toggle:before{transform:translateY(-5px)}.menu-toggle:after{transform:translateY(5px)}
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:140px 0 80px}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,11,.72),rgba(5,6,11,.2) 58%,rgba(5,6,11,.18)),linear-gradient(0deg,var(--bg),transparent 24%,transparent 76%,rgba(5,6,11,.4));pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:1000px}
+.hero-kicker{display:flex;align-items:center;gap:15px;margin-bottom:34px;color:#b6bed8}
+.hero-kicker .line{width:48px;height:1px;background:linear-gradient(90deg,var(--blue),transparent)}
+.hero h1{font-size:clamp(62px,9.6vw,148px);font-weight:500;letter-spacing:-.09em;line-height:.83;max-width:1100px}
+.hero h1 .line-two{display:block;padding-left:12vw;color:#c5c8d8;font-weight:400}
+.hero h1 .line-three{display:block}
+.hero-subrow{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:54px}
+.hero-description{max-width:480px;color:#b1b4c4;font-size:14px;line-height:1.9}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;gap:28px;padding:15px 18px;border:1px solid rgba(225,230,255,.38);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:transform .3s,background .3s,border-color .3s,color .3s}
+.button .arrow{font-size:16px;transition:transform .3s}
+.button:hover{background:#edf0ff;color:#080a12;border-color:#edf0ff;transform:translateY(-3px)}
+.button:hover .arrow{transform:translate(3px,-3px)}
+.button.secondary{border-color:transparent;color:#c5c8d7}
+.button.secondary:hover{background:transparent;color:white;border-color:var(--line)}
+.scroll-cue{position:absolute;right:max(32px,calc((100vw - var(--max))/2));bottom:42px;display:flex;align-items:center;gap:14px;color:#858ba1;font:9px var(--mono);letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl}
+.scroll-cue:after{content:"";height:60px;width:1px;background:linear-gradient(var(--blue),transparent);animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%,100%{transform:scaleY(.5);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+.hero-index{position:absolute;bottom:42px;left:max(32px,calc((100vw - var(--max))/2));font:9px var(--mono);letter-spacing:.16em;color:#6f7487}
+section{position:relative}
+.section{padding:150px 0;border-top:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:.75fr 2fr;gap:70px}
+.intro h2{font-size:clamp(38px,6vw,84px);line-height:.98;letter-spacing:-.07em;font-weight:500;max-width:980px}
+.intro h2 em{font-style:normal;color:#848ba3}
+.intro-note{margin-top:36px;max-width:470px;color:#9da1b3;font-size:14px;line-height:1.9}
+.manifesto{padding:170px 0 180px;overflow:hidden}
+.manifesto .big-statement{font-size:clamp(44px,8vw,112px);letter-spacing:-.08em;line-height:.91;font-weight:500;max-width:1180px;margin-top:40px}
+.manifesto .big-statement span{color:#69718b}
+.manifesto .big-statement strong{font-weight:500;color:#d9ddf1}
+.manifesto-bottom{display:flex;justify-content:space-between;align-items:end;margin-top:75px;gap:40px}
+.manifesto-bottom p{max-width:440px;color:#a0a4b5;font-size:14px;line-height:1.9}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:50px;margin-bottom:65px}
+.section-head h2{font-size:clamp(44px,7vw,92px);font-weight:500;letter-spacing:-.075em;line-height:.9;max-width:850px}
+.section-head .side-note{max-width:260px;color:#969bad;font-size:12px;line-height:1.8}
+.principles{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principle{padding:28px 24px 32px 0;min-height:260px;border-right:1px solid var(--line);position:relative;transition:background .3s,padding .3s}
+.principle:not(:first-child){padding-left:24px}
+.principle:last-child{border-right:0}
+.principle:hover{background:linear-gradient(180deg,#8aa9ff0c,transparent);padding-top:38px}
+.principle .num{font:10px var(--mono);color:#7d88a6}
+.principle h3{font-size:27px;font-weight:500;letter-spacing:-.05em;margin-top:95px}
+.principle p{color:#9da2b4;font-size:12px;line-height:1.8;margin-top:12px;max-width:230px}
+.principle .corner{position:absolute;top:28px;right:22px;color:#66718e;font-size:17px}
+.ecosystem{padding-bottom:170px}
+.eco-stage{position:relative;min-height:680px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1b2340a8,transparent 45%),linear-gradient(135deg,#0b0d18,#07080f 70%)}
+.eco-stage:before,.eco-stage:after{content:"";position:absolute;border:1px solid #b5c7ff21;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-20deg);width:620px;height:300px}
+.eco-stage:after{transform:translate(-50%,-50%) rotate(45deg);width:460px;height:230px}
+.eco-gridlines{position:absolute;inset:0;opacity:.18;background-image:linear-gradient(#a6b7ff17 1px,transparent 1px),linear-gradient(90deg,#a6b7ff17 1px,transparent 1px);background-size:70px 70px;mask-image:radial-gradient(ellipse at center,#000,transparent 72%)}
+.eco-core{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #d1dcffb0;display:grid;place-items:center;background:#0a0c16;box-shadow:0 0 80px #819fff30,inset 0 0 50px #819fff14;z-index:3}
+.eco-core span{transform:rotate(-45deg);font:12px var(--mono);letter-spacing:.18em}
+.eco-core:before{content:"";position:absolute;inset:-16px;border:1px solid #9cb6ff4a}
+.eco-orbit{position:absolute;inset:0;animation:orbitSpin 48s linear infinite}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.eco-node{position:absolute;z-index:4;width:210px;padding:17px 18px;background:rgba(9,11,20,.9);border:1px solid #aabaff45;backdrop-filter:blur(12px);transition:transform .35s,border-color .35s,box-shadow .35s}
+.eco-node:hover{border-color:#c5d2ff;box-shadow:0 0 35px #8eaaff2c;transform:translateY(-7px)}
+.eco-node .node-label{font:9px var(--mono);color:#8994b5;letter-spacing:.12em}
+.eco-node h3{font-size:21px;letter-spacing:-.05em;font-weight:500;margin:10px 0 6px}
+.eco-node p{font-size:11px;line-height:1.65;color:#a0a5b8}
+.eco-node .node-arrow{position:absolute;right:16px;top:14px;color:#a9bfff}
+.node-vid{left:8%;top:16%}.node-matrix{right:8%;top:18%}.node-core{left:50%;bottom:8%;transform:translateX(-50%)}
+.node-core:hover{transform:translate(-50%,-7px)}
+.eco-connector{position:absolute;height:1px;background:linear-gradient(90deg,transparent,#a9beff85,transparent);transform-origin:left center;z-index:2}
+.connector-one{width:250px;left:27%;top:34%;transform:rotate(17deg)}
+.connector-two{width:250px;left:57%;top:36%;transform:rotate(160deg)}
+.connector-three{width:180px;left:50%;top:58%;transform:rotate(90deg)}
+.eco-caption{position:absolute;left:28px;bottom:25px;font:9px var(--mono);color:#747d9b;letter-spacing:.15em}
+.products{padding-top:150px}
+.product-block{padding:90px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:.72fr 1.3fr;gap:7vw;align-items:center}
+.product-block:first-of-type{border-top:0;padding-top:0}
+.product-info .product-index{font:10px var(--mono);color:#8993b0;letter-spacing:.15em}
+.product-info h3{font-size:clamp(54px,8vw,112px);font-weight:500;letter-spacing:-.085em;line-height:.9;margin:25px 0 20px}
+.product-info .descriptor{font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a9bfff}
+.product-info p{max-width:450px;color:#a3a6b6;font-size:13px;line-height:1.9;margin-top:25px}
+.product-link{display:inline-flex;align-items:center;gap:22px;margin-top:28px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid #879ecb;transition:gap .25s,color .25s}
+.product-link:hover{gap:32px;color:#c4d4ff}
+.product-art{height:500px;position:relative;overflow:hidden;border:1px solid var(--line);background:#080b15}
+.product-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#070810 0%,transparent 45%),radial-gradient(ellipse at 50% 45%,transparent 25%,#060811a6 100%);pointer-events:none}
+.art-vid{background:radial-gradient(ellipse at 52% 46%,#293b6a 0%,#111a34 28%,#080b16 70%)}
+.art-matrix{background:radial-gradient(ellipse at 50% 48%,#4b2c80 0%,#1b1537 29%,#080912 75%)}
+.art-core{background:radial-gradient(ellipse at 50% 45%,#215a73 0%,#102535 30%,#070b13 76%)}
+.art-label{position:absolute;z-index:2;left:24px;top:22px;font:9px var(--mono);letter-spacing:.16em;color:#b9c7ec}
+.art-footer{position:absolute;z-index:2;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.12em;color:#9ca9c9}
+.vid-orb{position:absolute;width:240px;height:240px;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #b8d2ff85;box-shadow:inset 0 0 60px #8bbaff32,0 0 100px #7daeff28}
+.vid-orb:before,.vid-orb:after{content:"";position:absolute;inset:-30px;border:1px solid #9fc1ff58;border-radius:50%;transform:rotateX(65deg) rotate(25deg)}
+.vid-orb:after{inset:-65px;transform:rotateX(70deg) rotate(-32deg);border-color:#a4aaff45}
+.vid-scan{position:absolute;left:12%;right:12%;top:48%;height:1px;background:linear-gradient(90deg,transparent,#b7d8ff,transparent);box-shadow:0 0 20px #b7d8ff;animation:scan 4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(-110px);opacity:0}40%,60%{opacity:1}50%{transform:translateY(110px)}}
+.matrix-cube{position:absolute;left:50%;top:48%;width:190px;height:190px;transform:translate(-50%,-50%) rotate(35deg);border:1px solid #d1b8ffad;box-shadow:0 0 70px #b58dff35,inset 0 0 50px #ac8dff1a;animation:cubeFloat 8s ease-in-out infinite}
+.matrix-cube:before,.matrix-cube:after{content:"";position:absolute;inset:25px;border:1px solid #d1b8ff73;transform:rotate(25deg)}
+.matrix-cube:after{inset:55px;transform:rotate(50deg)}
+@keyframes cubeFloat{50%{transform:translate(-50%,-54%) rotate(55deg)}}
+.core-rings{position:absolute;left:50%;top:48%;width:290px;height:290px;transform:translate(-50%,-50%)}
+.core-rings:before,.core-rings:after{content:"";position:absolute;inset:0;border:1px solid #a1e9ff9c;border-radius:50%;transform:rotateX(68deg) rotate(25deg);box-shadow:0 0 25px #80dfff28}
+.core-rings:after{transform:rotateY(66deg) rotate(-25deg);inset:25px}
+.core-glyph{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:62px;font-weight:400;letter-spacing:-.12em;color:#d4f6ff;text-shadow:0 0 35px #7ddfff9c}
+.status-note{display:inline-flex;align-items:center;gap:8px;color:#a8b0c5;font:9px var(--mono);letter-spacing:.12em;margin-top:20px}
+.status-note:before{content:"";width:6px;height:6px;border-radius:50%;background:#a9bfff;box-shadow:0 0 12px #a9bfff}
+.identity{background:linear-gradient(180deg,#0a0b13,#070810 75%,#05060b)}
+.identity-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:center}
+.identity-copy h2{font-size:clamp(48px,6.8vw,88px);letter-spacing:-.08em;line-height:.92;font-weight:500;margin-top:30px}
+.identity-copy p{color:#a1a5b7;font-size:13px;line-height:1.9;max-width:470px;margin-top:25px}
+.identity-diagram{height:520px;position:relative;border:1px solid var(--line);overflow:hidden;background:radial-gradient(ellipse at center,#18203b 0%,#090b15 62%)}
+.identity-diagram:before,.identity-diagram:after{content:"";position:absolute;border:1px solid #a7bfff2c;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);width:370px;height:370px}
+.identity-diagram:after{width:250px;height:250px}
+.identity-center{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:116px;height:116px;border:1px solid #c4d2ff9e;background:#0b0e1c;display:grid;place-items:center;box-shadow:0 0 55px #9cb7ff30}
+.identity-center span{font:10px var(--mono);letter-spacing:.16em}
+.identity-satellite{position:absolute;z-index:4;padding:13px 16px;border:1px solid #aabaff4d;background:#0b0d19;color:#d8def3;font:9px var(--mono);letter-spacing:.12em}
+.sat-one{top:13%;left:50%;transform:translateX(-50%)}.sat-two{bottom:16%;left:8%}.sat-three{bottom:16%;right:8%}
+.identity-path{position:absolute;height:1px;width:160px;background:linear-gradient(90deg,transparent,#a9c0ff,transparent);left:50%;top:50%;transform-origin:left center}
+.path-one{transform:rotate(-90deg)}.path-two{transform:rotate(145deg)}.path-three{transform:rotate(35deg)}
+.identity-orbit{position:absolute;inset:0;animation:orbitSpin 35s linear infinite}
+.identity-orbit:before{content:"";position:absolute;left:50%;top:50%;width:430px;height:180px;border:1px dashed #9db5ff45;border-radius:50%;transform:translate(-50%,-50%) rotate(-32deg)}
+.final{min-height:82vh;display:flex;align-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#19213d88,transparent 55%)}
+.final-inner{width:100%;position:relative;z-index:2}
+.final-mark{width:88px;height:88px;margin:0 auto 40px;color:#c4d2ff;filter:drop-shadow(0 0 28px #9dbaff75)}
+.final h2{font-size:clamp(68px,14vw,190px);letter-spacing:-.1em;line-height:.82;font-weight:500}
+.final .tagline{font:11px var(--mono);letter-spacing:.25em;color:#c0c8e1;margin-top:32px}
+.final p{max-width:460px;margin:26px auto 34px;color:#a2a7bb;font-size:13px;line-height:1.9}
+.final-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.footer{padding:55px 0 30px;border-top:1px solid var(--line);background:#05060b}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;padding-bottom:75px}
+.footer-logo{font:600 26px var(--mono);letter-spacing:.15em}
+.footer-description{max-width:300px;color:#878da2;font-size:12px;line-height:1.8;margin-top:18px}
+.footer-col{display:flex;flex-direction:column;gap:14px}
+.footer-col h4{font:9px var(--mono);letter-spacing:.16em;color:#737b94;margin-bottom:8px}
+.footer-col a{font-size:12px;color:#a9adbd;transition:color .2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:#6f7589;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+[data-parallax]{will-change:transform}
+@media(max-width:900px){
+ .container,.nav-inner{width:calc(100% - 40px)}
+ .nav-links{display:none;position:absolute;top:72px;left:20px;right:20px;padding:22px;background:rgba(8,10,18,.96);border:1px solid var(--line);backdrop-filter:blur(20px);flex-direction:column;align-items:flex-start;gap:14px}
+ .nav-links.open{display:flex}.menu-toggle{display:flex;position:relative}.nav-actions{gap:8px}.account-link{display:none}
+ .hero{min-height:900px}.hero h1{font-size:clamp(58px,13vw,110px)}.hero h1 .line-two{padding-left:4vw}
+ .hero-subrow{display:block;margin-top:45px}.hero-buttons{margin-top:24px}.hero-description{max-width:500px}
+ .intro,.identity-layout{grid-template-columns:1fr;gap:40px}.section{padding:110px 0}.principles{grid-template-columns:1fr 1fr}
+ .principle:nth-child(2){border-right:0}.principle:nth-child(3),.principle:nth-child(4){border-top:1px solid var(--line)}
+ .eco-stage{min-height:620px}.eco-node{width:190px}.node-vid{left:4%;top:15%}.node-matrix{right:4%;top:15%}
+ .product-block{grid-template-columns:1fr;gap:35px;padding:75px 0}.product-art{height:430px}
+ .section-head{display:block}.section-head .side-note{margin-top:25px}
+ .identity-diagram{height:470px}.footer-main{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}
 }
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--text); font-family: Inter, Arial, sans-serif; overflow-x: hidden; }
-
-/* Noise overlay */
-body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999; opacity: .025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+@media(max-width:580px){
+ .container,.nav-inner{width:calc(100% - 36px)}.nav{height:70px}.brand{font-size:12px}.nav-cta{padding:10px 11px;font-size:9px}.hero{min-height:850px;padding-top:120px}
+ .hero-kicker{font-size:8px}.hero h1{font-size:17vw;line-height:.87}.hero h1 .line-two{padding-left:0}.hero-subrow{margin-top:38px}.hero-description{font-size:12px}
+ .hero-buttons{gap:8px}.button{padding:13px 12px;gap:14px;font-size:9px}.scroll-cue{right:17px;bottom:25px}.hero-index{left:18px;bottom:25px}
+ .section{padding:88px 0}.intro h2{font-size:clamp(38px,11vw,62px)}.manifesto{padding:100px 0}.manifesto-bottom{display:block;margin-top:45px}.manifesto-bottom .button{margin-top:22px}
+ .section-head h2{font-size:clamp(42px,12vw,64px)}.principles{grid-template-columns:1fr}.principle,.principle:not(:first-child){padding:22px 18px 28px 0;border-right:0;border-bottom:1px solid var(--line);min-height:205px}
+ .principle h3{margin-top:65px}.principle:nth-child(2){border-bottom:1px solid var(--line)}.principle:nth-child(3){border-top:0}.principle:last-child{border-bottom:0}
+ .eco-stage{min-height:640px}.eco-stage:before{width:340px;height:190px}.eco-stage:after{width:290px;height:150px}
+ .eco-core{width:112px;height:112px}.eco-node{width:145px;padding:12px}.eco-node h3{font-size:17px}.eco-node p{font-size:9px}.node-vid{left:12px;top:14%}.node-matrix{right:12px;top:14%}.node-core{bottom:9%}
+ .connector-one,.connector-two,.connector-three{display:none}.eco-caption{font-size:7px;left:14px}
+ .product-block{padding:58px 0}.product-info h3{font-size:18vw}.product-art{height:340px}.vid-orb{width:180px;height:180px}.matrix-cube{width:140px;height:140px}.core-rings{width:220px;height:220px}
+ .identity-diagram{height:390px}.identity-diagram:before{width:280px;height:280px}.identity-diagram:after{width:180px;height:180px}.identity-center{width:88px;height:88px}.identity-satellite{font-size:7px;padding:10px}.sat-two{left:4%}.sat-three{right:4%}
+ .final{min-height:720px}.final h2{font-size:21vw}.final-mark{width:66px;height:66px}.final .tagline{font-size:9px;letter-spacing:.16em}
+ .footer-main{grid-template-columns:1fr 1fr;gap:35px 20px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;font-size:8px}
 }
-
-::selection { background: var(--accent); color: #000; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; }
-
-/* THREE.JS BACKGROUND CANVAS */
-#webgl-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 1;
-    pointer-events: none;
-    opacity: 0.75;
-}
-
-/* CONTENT CONTAINER */
-.content-wrapper {
-    position: relative;
-    z-index: 2;
-}
-
-/* NAVIGATION */
-.nav {
-    position: fixed; top: 0; left: 0; width: 100%; height: 78px; z-index: 100;
-    display: flex; align-items: center; border-bottom: 1px solid transparent; transition: .35s ease;
-}
-.nav.scrolled { background: rgba(0,0,0,.85); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom-color: var(--line); }
-.nav-inner { width: min(var(--max), calc(100% - 56px)); margin: auto; display: flex; justify-content: space-between; align-items: center; }
-.brand { display: flex; align-items: center; gap: 13px; font-weight: 700; letter-spacing: -.04em; }
-.brand-mark { width: 30px; height: 30px; color: var(--accent); }
-.brand-name { font-size: 16px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.1em; }
-.nav-links { display: flex; align-items: center; gap: 34px; color: #aeb2b9; font-size: 13px; }
-.nav-links a { transition: color .2s ease; }
-.nav-links a:hover { color: var(--accent); }
-.nav-right { display: flex; align-items: center; gap: 18px; }
-.nav-product {
-    padding: 10px 18px; border: 1px solid var(--line2); border-radius: 100px; font-size: 12px; font-family: 'JetBrains Mono', monospace; transition: .25s ease;
-    background: rgba(0,0,0,0.5);
-}
-.nav-product:hover { background: var(--accent); color: black; border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
-
-/* GLOBAL */
-.container { width: min(var(--max), calc(100% - 56px)); margin: auto; }
-.mono { font-family: "DM Mono", monospace; text-transform: uppercase; letter-spacing: .13em; font-size: 10px; }
-.label { color: var(--muted); }
-.accent { color: var(--accent); }
-.section { position: relative; padding: 170px 0; border-top: 1px solid var(--line); }
-.reveal { opacity: 0; transform: translateY(35px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* HERO */
-.hero { min-height: 100vh; padding-top: 150px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
-.hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 45px; }
-.hero-location { color: var(--dim); }
-.hero-title { max-width: 1180px; font-size: clamp(58px, 8.3vw, 138px); line-height: .9; letter-spacing: -.075em; font-weight: 600; position: relative; z-index: 2; }
-.hero-title span { display: block; }
-.hero-title .indent { margin-left: 15%; }
-.hero-title .thin { font-weight: 400; color: #aeb2b9; }
-.hero-bottom { display: grid; grid-template-columns: 1fr 360px; gap: 40px; margin-top: 85px; align-items: end; }
-.hero-description { max-width: 580px; color: #979ca5; font-size: 16px; line-height: 1.7; }
-.hero-cta { justify-self: end; }
-.button { display: inline-flex; align-items: center; gap: 20px; border: 1px solid var(--line2); padding: 15px 22px; font-size: 12px; font-family: 'JetBrains Mono', monospace; transition: .3s ease; background: rgba(20,20,25,0.8); backdrop-filter: blur(10px); }
-.button span:last-child { font-size: 17px; transition: transform .3s ease; }
-.button:hover { background: var(--accent); color: #000; border-color: var(--accent); box-shadow: 0 0 30px var(--accent-glow); }
-.button:hover span:last-child { transform: translate(4px,-4px); }
-
-/* INTRO */
-.intro { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; }
-.section-number { color: var(--dim); }
-.intro-title { font-size: clamp(38px, 5vw, 76px); line-height: .98; letter-spacing: -.055em; max-width: 900px; }
-.intro-title em { font-style: normal; color: #777d87; }
-
-/* ECOSYSTEM GRID */
-.ecosystem-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px;
-}
-.eco-card {
-    display: flex; flex-direction: column; gap: 16px; padding: 32px; border: 1px solid var(--line);
-    background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 16px; transition: all .3s ease; text-decoration: none;
-}
-.eco-card:hover { border-color: var(--accent); background: var(--surface2); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-.eco-icon { font-size: 28px; margin-bottom: 8px; }
-.eco-card h3 { font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
-.eco-card p { color: var(--muted); font-size: 14px; line-height: 1.6; flex-grow: 1; }
-.eco-link { color: var(--accent); font-size: 12px; font-family: "DM Mono", monospace; letter-spacing: .05em; display: flex; align-items: center; gap: 6px; }
-
-/* PRODUCT SECTIONS */
-.product-header { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; margin-bottom: 90px; }
-.product-meta { display: flex; flex-direction: column; gap: 10px; }
-.product-meta strong { font-size: 20px; font-weight: 500; }
-.product-title { font-size: clamp(55px, 8vw, 120px); line-height: .86; letter-spacing: -.075em; font-weight: 600; }
-.product-title small { display: block; margin-top: 22px; color: var(--accent); font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-
-/* VISUALS */
-.product-visual {
-    position: relative; min-height: 550px; border: 1px solid var(--line); background: rgba(10, 12, 16, 0.9);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); overflow: hidden; border-radius: 12px;
-}
-.vc-top { height: 54px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; background: rgba(0,0,0,0.6); }
-.vc-brand { font-size: 12px; font-weight: 600; letter-spacing: -.02em; font-family: 'JetBrains Mono', monospace; color: var(--accent); }
-.vc-status { display: flex; align-items: center; gap: 8px; color: #7e8490; font-size: 10px; font-family: "DM Mono", monospace; }
-.status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 2s infinite; }
-
-/* Matrix Chat Visual */
-.matrix-chat { padding: 30px; display: flex; flex-direction: column; gap: 20px; height: 496px; }
-.chat-msg { max-width: 80%; padding: 16px 20px; border-radius: 12px; font-size: 14px; line-height: 1.6; animation: fadeIn .5s ease; }
-.chat-msg.user { align-self: flex-end; background: var(--surface2); border: 1px solid var(--line); color: var(--text); }
-.chat-msg.ai { align-self: flex-start; background: rgba(0, 255, 204, 0.08); border: 1px solid rgba(0, 255, 204, 0.2); color: var(--text); }
-.model-selector { display: flex; gap: 10px; margin-bottom: 10px; }
-.model-badge { padding: 6px 12px; border: 1px solid var(--line); border-radius: 100px; font-size: 10px; font-family: "DM Mono", monospace; color: var(--muted); }
-.model-badge.active { border-color: var(--accent); color: var(--accent); background: rgba(0, 255, 204, 0.1); }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-/* Core Browser Visual */
-.core-browser { display: flex; flex-direction: column; height: 496px; }
-.browser-bar { height: 44px; border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 16px; gap: 12px; background: rgba(255,255,255,0.02); }
-.browser-dots { display: flex; gap: 6px; }
-.browser-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line2); }
-.browser-dot.red { background: #ff5f57; }
-.browser-dot.yellow { background: #febc2e; }
-.browser-dot.green { background: #28c840; }
-.browser-url { flex: 1; height: 26px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: center; padding: 0 12px; font-size: 11px; color: var(--muted); font-family: "DM Mono", monospace; }
-.browser-content { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
-.browser-content::before { content: "CORE"; font-size: 48px; font-weight: 800; letter-spacing: -.05em; color: rgba(255,255,255,0.03); }
-
-.product-description { max-width: 600px; margin-top: 55px; margin-left: auto; color: #9297a0; font-size: 16px; line-height: 1.8; }
-
-/* TECHNOLOGY STACK */
-.tech-stack {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px;
-    padding-top: 50px; border-top: 1px solid var(--line);
-}
-.tech-item { display: flex; flex-direction: column; gap: 8px; }
-.tech-item strong { font-size: 15px; font-weight: 600; letter-spacing: -.02em; }
-.tech-item p { color: var(--muted); font-size: 13px; line-height: 1.6; }
-
-/* MANIFESTO */
-.manifesto { min-height: 80vh; display: flex; align-items: center; }
-.manifesto-text { max-width: 1200px; font-size: clamp(50px, 7vw, 108px); line-height: .94; letter-spacing: -.07em; }
-.manifesto-text .muted { color: #555b64; }
-.manifesto-text .accent-word { color: var(--accent); }
-
-/* FOOTER */
-.footer { border-top: 1px solid var(--line); padding: 70px 0 35px; }
-.footer-main { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 100px; }
-.footer-brand { font-size: clamp(50px, 7vw, 100px); letter-spacing: -.08em; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
-.footer-tagline { color: #707680; max-width: 300px; line-height: 1.7; font-size: 13px; margin-top: 25px; }
-.footer-column { display: flex; flex-direction: column; gap: 14px; }
-.footer-column a { color: #858a93; font-size: 13px; transition: color .2s ease; }
-.footer-column a:hover { color: var(--accent); }
-.footer-column .heading { color: #444a53; margin-bottom: 8px; font-family: "DM Mono", monospace; font-size: 10px; letter-spacing: .1em; }
-.footer-bottom { border-top: 1px solid var(--line); padding-top: 25px; display: flex; justify-content: space-between; color: #50555e; font-family: "DM Mono", monospace; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; }
-
-/* CURSOR GLOW */
-.cursor-glow {
-    position: fixed; width: 350px; height: 350px; border-radius: 50%; pointer-events: none; z-index: 1;
-    background: radial-gradient(circle, rgba(0,255,204,.06), transparent 65%); transform: translate(-50%,-50%); transition: opacity .3s;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.4); }
-  70% { transform: scale(1.05); opacity: 0.8; box-shadow: 0 0 0 10px rgba(0, 255, 204, 0); }
-  100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(0, 255, 204, 0); }
-}
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-    .container, .nav-inner { width: min(100% - 34px, var(--max)); }
-    .nav-links { display: none; }
-    .hero { padding-top: 130px; min-height: 900px; }
-    .hero-top { margin-bottom: 30px; }
-    .hero-title { font-size: clamp(52px, 14vw, 100px); }
-    .hero-title .indent { margin-left: 0; }
-    .hero-bottom { grid-template-columns: 1fr; margin-top: 55px; }
-    .hero-cta { justify-self: start; }
-    .section { padding: 110px 0; }
-    .intro, .product-header { grid-template-columns: 1fr; gap: 45px; }
-    .ecosystem-grid { grid-template-columns: 1fr; }
-    .tech-stack { grid-template-columns: 1fr 1fr; }
-    .product-title { font-size: 19vw; }
-    .footer-main { grid-template-columns: 1fr 1fr; }
-    .footer-brand { grid-column: 1 / -1; }
-}
-@media (max-width: 550px) {
-    .nav { height: 65px; }
-    .nav-product { padding: 8px 11px; }
-    .hero { min-height: 850px; }
-    .hero-title { font-size: 18vw; }
-    .hero-description { font-size: 14px; }
-    .tech-stack { grid-template-columns: 1fr; }
-    .footer-main { grid-template-columns: 1fr; padding-bottom: 70px; }
-    .footer-brand { grid-column: auto; }
-    .footer-bottom { flex-direction: column; gap: 10px; }
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#world{display:none}.reveal{opacity:1;transform:none}}
 </style>
 </head>
-
 <body>
-
-<div class="cursor-glow" id="cursorGlow"></div>
-<div id="webgl-container"></div>
-
-<div class="content-wrapper">
-<nav class="nav" id="nav">
-    <div class="nav-inner">
-        <a href="https://aether.isroot.in" class="brand">
-            <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
-                <rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)" stroke="currentColor" stroke-width="1.4"/>
-                <path d="M20 7V33M7 20H33" stroke="currentColor" stroke-width=".7" opacity=".5"/>
-            </svg>
-            <span class="brand-name">AETHER</span>
-        </a>
-
-        <div class="nav-links">
-            <a href="https://aether.isroot.in/ecosys">Ecosystem</a>
-            <a href="https://aether.isroot.in/vidclips">VidClips</a>
-            <a href="https://aether.isroot.in/matrix">Matrix</a>
-            <a href="https://aether.isroot.in/core">Core</a>
-        </div>
-
-        <div class="nav-right">
-            <a href="https://aether.isroot.in/ecosys" class="nav-product">See Ecosystem ↗</a>
-        </div>
-    </div>
-</nav>
-
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="site">
+<header class="nav" id="nav">
+ <div class="nav-inner">
+  <a class="brand" href="#home" aria-label="Aether home">
+   <svg class="brand-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2.8 37.2 20 20 37.2 2.8 20 20 2.8Z" stroke="currentColor" stroke-width="1.15"/><path d="M20 9v22M9 20h22" stroke="currentColor" stroke-width=".75" opacity=".65"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>
+   <span>AETHER</span>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+   <a href="#home">Home</a><a href="#about">About</a><a href="#philosophy">Philosophy</a><a href="#ecosystem">Ecosystem</a><a href="#products">Products</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions"><a class="account-link" href="https://account.aether.isroot.in/" target="_blank" rel="noopener">Aether ID ↗</a><a class="nav-cta" href="#ecosystem">Explore ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span></button></div>
+ </div>
+</header>
 <main>
-
-<section class="hero">
-    <div class="container">
-        <div class="hero-top">
-            <div class="mono label">AETHER / SOFTWARE STUDIO</div>
-            <div class="mono hero-location">01 — 2026</div>
-        </div>
-
-        <h1 class="hero-title reveal visible">
-            <span>We build</span>
-            <span class="indent thin">software for</span>
-            <span>what comes next<span class="accent">.</span></span>
-        </h1>
-
-        <div class="hero-bottom reveal visible">
-            <p class="hero-description">
-                Aether is an independent technology company building intelligent software.
-                From AI video analysis to next-generation conversational models and browsing,
-                we create tools that make complex things understandable.
-            </p>
-
-            <div class="hero-cta">
-                <a href="#ecosystem" class="button">
-                    <span>Explore Ecosystem</span><span>↘</span>
-                </a>
-            </div>
-        </div>
-    </div>
+<section class="hero" id="home" data-scene="0">
+ <div class="container">
+  <div class="hero-copy">
+   <div class="hero-kicker eyebrow"><span>AETHER / INDEPENDENT TECHNOLOGY</span><span class="line"></span><span>EST. IN IDEAS · 2026</span></div>
+   <h1><span>THE FUTURE</span><span class="line-two">ISN'T BUILT</span><span class="line-three gradient-text">BY WAITING.</span></h1>
+   <div class="hero-subrow">
+    <p class="hero-description">An independent technology ecosystem exploring ideas, engineering intelligent software, and creating digital experiences for tomorrow.</p>
+    <div class="hero-buttons"><a class="button" href="#about"><span>Explore Aether</span><span class="arrow">↘</span></a><a class="button secondary" href="#ecosystem"><span>Discover the ecosystem</span><span class="arrow">↗</span></a></div>
+   </div>
+  </div>
+ </div>
+ <div class="hero-index">01 / 08 &nbsp;—&nbsp; THE WORLD OF AETHER</div><div class="scroll-cue">SCROLL TO EXPLORE</div>
 </section>
-
-<section class="section">
-    <div class="container intro">
-        <div class="mono section-number reveal visible">00 / THE IDEA</div>
-        <div class="reveal visible">
-            <h2 class="intro-title">
-                Technology should make
-                complex things <em>understandable.</em>
-                <br><br>
-                Not louder. Not heavier.
-                <br>
-                <span class="accent">Smarter.</span>
-            </h2>
-        </div>
-    </div>
+<section class="section" id="about" data-scene="1">
+ <div class="container intro">
+  <div class="eyebrow reveal">01 / ENTER AETHER</div>
+  <div class="reveal"><h2>BEYOND ORDINARY SOFTWARE.<br><em>Thoughtful engineering.</em><br>Bold ideas. Real possibilities.</h2><p class="intro-note">Aether is an independent technology brand focused on exploring, designing and building digital products. From software and intelligent systems to connected experiences, our vision is to make technology more useful, accessible and meaningful.</p></div>
+ </div>
 </section>
-
-<!-- ECOSYSTEM GRID -->
-<section class="section" id="ecosystem" style="padding-top: 80px;">
-    <div class="container">
-        <div class="product-header reveal visible">
-            <div class="product-meta">
-                <div class="mono label">AETHER / ECOSYSTEM</div>
-                <strong>00</strong>
-                <div class="mono label">THE SUITE</div>
-            </div>
-            <div>
-                <h2 class="product-title">
-                    Three tools.
-                    <small>One unified philosophy.</small>
-                </h2>
-            </div>
-        </div>
-
-        <div class="ecosystem-grid reveal visible">
-            <a href="#vidclips" class="eco-card">
-                <div class="eco-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
-                </div>
-                <h3>VidClips</h3>
-                <p>AI-powered video analysis and structural understanding. Turn footage into actionable data.</p>
-                <span class="eco-link">Explore VidClips ↗</span>
-            </a>
-            <a href="#matrix" class="eco-card">
-                <div class="eco-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><line x1="8.5" y1="7.5" x2="15.5" y2="7.5"/><line x1="7.5" y1="8.5" x2="10.5" y2="15.5"/><line x1="16.5" y1="8.5" x2="13.5" y2="15.5"/></svg>
-                </div>
-                <h3>Matrix</h3>
-                <p>Advanced conversational AI featuring 3 specialized models for reasoning, coding, and creativity.</p>
-                <span class="eco-link">Enter Matrix ↗</span>
-            </a>
-            <a href="#core" class="eco-card">
-                <div class="eco-icon">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
-                </div>
-                <h3>Core</h3>
-                <p>A next-generation, Chrome-like browser built from the ground up for speed, privacy, and focus.</p>
-                <span class="eco-link">Discover Core ↗</span>
-            </a>
-        </div>
-    </div>
+<section class="manifesto" data-scene="2">
+ <div class="container">
+  <div class="eyebrow reveal">02 / THE AETHER POINT OF VIEW</div>
+  <h2 class="big-statement reveal">WE DON'T JUST FOLLOW TECHNOLOGY.<br><span>WE EXPLORE</span> WHAT IT <strong>CAN BECOME.</strong></h2>
+  <div class="manifesto-bottom reveal"><p>Not technology for its own sake. Not complexity disguised as progress. We look for the ideas worth exploring—and build them into experiences people can actually use.</p><a href="#philosophy" class="button"><span>Our philosophy</span><span class="arrow">↘</span></a></div>
+ </div>
 </section>
-
-<!-- VIDCLIPS DEEP DIVE -->
-<section class="section" id="vidclips">
-    <div class="container">
-        <div class="product-header reveal visible">
-            <div class="product-meta">
-                <div class="mono label">AETHER / PRODUCTS</div>
-                <strong>01</strong>
-                <div class="mono label">VIDEO INTELLIGENCE</div>
-            </div>
-            <div>
-                <h2 class="product-title">
-                    VidClips
-                    <small>Understand video at a deeper level.</small>
-                </h2>
-            </div>
-        </div>
-
-        <div class="product-visual reveal visible">
-            <div class="vc-top">
-                <div class="vc-brand">VIDCLIPS ENGINE // 3D SPATIAL VIEWPORT</div>
-                <div class="vc-status">
-                    <span class="status-dot"></span>
-                    ANALYSIS ACTIVE
-                </div>
-            </div>
-            <div style="padding: 40px; display: flex; align-items: center; justify-content: center; height: 496px; color: var(--dim); font-family: 'DM Mono', monospace; font-size: 12px; text-align: center;">
-                [ Live 3D Particle Cloud Morphing into Spatial Layers & Bounding Boxes ]
-            </div>
-        </div>
-
-        <div class="product-description reveal visible">
-            VidClips explores a different way to work with video: instead of treating footage as a flat file,
-            it analyzes the structure inside it—scenes, motion, objects, text, depth, color and audio—turning
-            visual information into something machines and creators can understand.
-        </div>
-
-        <!-- TECHNOLOGY STACK -->
-        <div class="tech-stack reveal visible">
-            <div class="tech-item">
-                <div class="mono label">01</div>
-                <strong>Computer Vision</strong>
-                <p>Advanced object detection, spatial mapping, and real-time scene segmentation.</p>
-            </div>
-            <div class="tech-item">
-                <div class="mono label">02</div>
-                <strong>Temporal Analysis</strong>
-                <p>Frame-by-frame motion tracking to understand context and pacing over time.</p>
-            </div>
-            <div class="tech-item">
-                <div class="mono label">03</div>
-                <strong>Multi-Modal AI</strong>
-                <p>Synchronized processing of visual data, audio signals, and text (OCR) extraction.</p>
-            </div>
-            <div class="tech-item">
-                <div class="mono label">04</div>
-                <strong>Optimized Inference</strong>
-                <p>High-performance processing engine built for speed and low-latency analysis.</p>
-            </div>
-        </div>
-    </div>
+<section class="section" id="philosophy" data-scene="3">
+ <div class="container">
+  <div class="section-head reveal"><div><div class="eyebrow">03 / HOW WE THINK</div><h2 style="margin-top:28px">IDEAS BECOME SYSTEMS.<br><span class="gradient-text">SYSTEMS BECOME POSSIBILITIES.</span></h2></div><p class="side-note">A way of working built around curiosity, craft, connection and continuous evolution.</p></div>
+  <div class="principles">
+   <article class="principle reveal"><span class="num">01 — PRINCIPLE</span><span class="corner">↗</span><h3>Explore</h3><p>Question existing limitations and discover new possibilities.</p></article>
+   <article class="principle reveal"><span class="num">02 — PRINCIPLE</span><span class="corner">↗</span><h3>Engineer</h3><p>Turn ambitious ideas into thoughtful software and reliable systems.</p></article>
+   <article class="principle reveal"><span class="num">03 — PRINCIPLE</span><span class="corner">↗</span><h3>Connect</h3><p>Create digital products and experiences that work together.</p></article>
+   <article class="principle reveal"><span class="num">04 — PRINCIPLE</span><span class="corner">↗</span><h3>Evolve</h3><p>Continuously improve, experiment and build for what comes next.</p></article>
+  </div>
+ </div>
 </section>
-
-<!-- MATRIX DEEP DIVE -->
-<section class="section" id="matrix">
-    <div class="container">
-        <div class="product-header reveal visible">
-            <div class="product-meta">
-                <div class="mono label">AETHER / PRODUCTS</div>
-                <strong>02</strong>
-                <div class="mono label">CONVERSATIONAL AI</div>
-            </div>
-            <div>
-                <h2 class="product-title">
-                    Matrix
-                    <small>Three models. Infinite possibilities.</small>
-                </h2>
-            </div>
-        </div>
-
-        <div class="product-visual reveal visible">
-            <div class="vc-top">
-                <div class="vc-brand">MATRIX INTERFACE</div>
-                <div class="vc-status">
-                    <span class="status-dot"></span>
-                    SYSTEM ONLINE
-                </div>
-            </div>
-            <div class="matrix-chat">
-                <div class="model-selector">
-                    <span class="model-badge active">MATRIX-FAST</span>
-                    <span class="model-badge">MATRIX-PRO</span>
-                    <span class="model-badge">MATRIX-CODE</span>
-                </div>
-                <div class="chat-msg user">Analyze the structural components of this video file and extract key scenes.</div>
-                <div class="chat-msg ai">
-                    Processing video stream...<br><br>
-                    <strong>Analysis Complete:</strong><br>
-                    • 4 distinct scenes detected<br>
-                    • Motion tracking mapped to 12 objects<br>
-                    • Audio signal normalized<br><br>
-                    Would you like me to generate clips based on high-motion thresholds?
-                </div>
-            </div>
-        </div>
-
-        <div class="product-description reveal visible">
-            Matrix is our advanced AI chatbot, engineered with 3 distinct underlying models.
-            Whether you need lightning-fast responses, deep logical reasoning, or specialized
-            coding assistance, Matrix adapts to your workflow seamlessly.
-        </div>
-    </div>
+<section class="section ecosystem" id="ecosystem" data-scene="4">
+ <div class="container">
+  <div class="section-head reveal"><div><div class="eyebrow">04 / THE ECOSYSTEM</div><h2 style="margin-top:28px">ONE VISION.<br><span class="gradient-text">MANY DIRECTIONS.</span></h2></div><p class="side-note">Aether is the umbrella identity. Each product has its own purpose, experience and destination.</p></div>
+  <div class="eco-stage reveal">
+   <div class="eco-gridlines"></div><div class="eco-orbit"><div class="eco-connector connector-one"></div><div class="eco-connector connector-two"></div><div class="eco-connector connector-three"></div></div>
+   <div class="eco-core"><span>AETHER</span></div>
+   <a class="eco-node node-vid" href="https://aether.isroot.in/vidclips"><span class="node-label">01 / VIDEO INTELLIGENCE</span><span class="node-arrow">↗</span><h3>VidClips</h3><p>AI-powered video analysis and structural understanding.</p></a>
+   <a class="eco-node node-matrix" href="https://aether.isroot.in/matrix"><span class="node-label">02 / CONVERSATIONAL AI</span><span class="node-arrow">↗</span><h3>Matrix</h3><p>Conversational AI with three specialized models.</p></a>
+   <a class="eco-node node-core" href="https://aether.isroot.in/core"><span class="node-label">03 / NEXT-GEN BROWSING</span><span class="node-arrow">↗</span><h3>Core</h3><p>A Chrome-like browser built around speed, privacy and focus.</p></a>
+   <div class="eco-caption">AETHER / CONNECTED PRODUCT UNIVERSE</div>
+  </div>
+ </div>
 </section>
-
-<!-- CORE DEEP DIVE -->
-<section class="section" id="core">
-    <div class="container">
-        <div class="product-header reveal visible">
-            <div class="product-meta">
-                <div class="mono label">AETHER / PRODUCTS</div>
-                <strong>03</strong>
-                <div class="mono label">NEXT-GEN BROWSING</div>
-            </div>
-            <div>
-                <h2 class="product-title">
-                    Core
-                    <small>The web, reimagined.</small>
-                </h2>
-            </div>
-        </div>
-
-        <div class="product-visual reveal visible">
-            <div class="core-browser">
-                <div class="browser-bar">
-                    <div class="browser-dots">
-                        <div class="browser-dot red"></div>
-                        <div class="browser-dot yellow"></div>
-                        <div class="browser-dot green"></div>
-                    </div>
-                    <div class="browser-url">🔒 aether.isroot.in/core</div>
-                </div>
-                <div class="browser-content">
-                    <!-- Placeholder for Core Browser Screenshot -->
-                </div>
-            </div>
-        </div>
-
-        <div class="product-description reveal visible">
-            Core is a Chrome-like browser built from the ground up. It strips away the bloat,
-            prioritizes user privacy, and integrates natively with the Aether ecosystem,
-            giving you a faster, cleaner, and more intelligent way to navigate the web.
-        </div>
-    </div>
+<section class="section products" id="products" data-scene="5">
+ <div class="container">
+  <div class="section-head reveal"><div><div class="eyebrow">05 / PRODUCT WORLDS</div><h2 style="margin-top:28px">BUILT WITH INTENT.<br><span class="gradient-text">DEFINED BY PURPOSE.</span></h2></div><p class="side-note">Explore the products that currently make up the Aether ecosystem.</p></div>
+  <article class="product-block" id="vidclips">
+   <div class="product-info reveal"><div class="product-index">PRODUCT 01 / VIDEO INTELLIGENCE</div><h3>VidClips<span class="gradient-text">.</span></h3><div class="descriptor">Understand video at a deeper level.</div><p>VidClips explores a different way to work with video: instead of treating footage as a flat file, it analyzes structure inside it—scenes, motion, objects, text, depth, color and audio—turning visual information into something machines and creators can understand.</p><a class="product-link" href="https://aether.isroot.in/vidclips">Explore VidClips <span>↗</span></a></div>
+   <div class="product-art art-vid reveal"><div class="art-label">VIDCLIPS ENGINE / SPATIAL VIEWPORT</div><div class="vid-orb"></div><div class="vid-scan"></div><div class="art-footer"><span>STRUCTURAL ANALYSIS</span><span>01 — VIDEO</span></div></div>
+  </article>
+  <article class="product-block" id="matrix">
+   <div class="product-info reveal"><div class="product-index">PRODUCT 02 / CONVERSATIONAL AI</div><h3>Matrix<span class="gradient-text">.</span></h3><div class="descriptor">Three models. Infinite possibilities.</div><p>Matrix is Aether's conversational AI experience, featuring three specialized models for different workflows: fast responses, deeper reasoning and coding assistance.</p><div class="status-note">Explore the Matrix experience</div><br><a class="product-link" href="https://aether.isroot.in/matrix">Enter Matrix <span>↗</span></a></div>
+   <div class="product-art art-matrix reveal"><div class="art-label">MATRIX / MODEL SPACE</div><div class="matrix-cube"></div><div class="art-footer"><span>MULTI-MODEL CONVERSATION</span><span>02 — INTELLIGENCE</span></div></div>
+  </article>
+  <article class="product-block" id="core">
+   <div class="product-info reveal"><div class="product-index">PRODUCT 03 / NEXT-GEN BROWSING</div><h3>Core<span class="gradient-text">.</span></h3><div class="descriptor">The web, reimagined.</div><p>Core is a Chrome-like browser built from the ground up. It aims to strip away the bloat, prioritize user privacy, and integrate natively with the Aether ecosystem for a cleaner way to navigate the web.</p><a class="product-link" href="https://aether.isroot.in/core">Discover Core <span>↗</span></a></div>
+   <div class="product-art art-core reveal"><div class="art-label">CORE / BROWSING ENVIRONMENT</div><div class="core-rings"></div><div class="core-glyph">C.</div><div class="art-footer"><span>FOCUSED BROWSING</span><span>03 — THE WEB</span></div></div>
+  </article>
+ </div>
 </section>
-
-<!-- MANIFESTO -->
-<section class="section manifesto" id="about">
-    <div class="container">
-        <div class="mono label reveal visible">04 / WHY AETHER</div>
-        <h2 class="manifesto-text reveal visible">
-            We don't want to build
-            <span class="muted">more software.</span>
-            <br><br>
-            We want to build
-            software that makes
-            <span class="accent-word">more possible.</span>
-        </h2>
-    </div>
+<section class="section identity" data-scene="6">
+ <div class="container identity-layout">
+  <div class="identity-copy reveal"><div class="eyebrow">06 / THE CONNECTED IDENTITY</div><h2>ONE IDENTITY.<br><span class="gradient-text">A CONNECTED ECOSYSTEM.</span></h2><p>Aether Accounts is a shared identity experience designed to make moving between supported Aether products simpler. One account foundation, with product experiences remaining distinct. Availability depends on each product's integration.</p><a class="product-link" href="https://account.aether.isroot.in/" target="_blank" rel="noopener">Visit Aether Accounts <span>↗</span></a></div>
+  <div class="identity-diagram reveal"><div class="identity-orbit"></div><div class="identity-path path-one"></div><div class="identity-path path-two"></div><div class="identity-path path-three"></div><div class="identity-center"><span>AETHER ID</span></div><div class="identity-satellite sat-one">SHARED IDENTITY</div><div class="identity-satellite sat-two">VIDCLIPS</div><div class="identity-satellite sat-three">SUPPORTED PRODUCTS</div></div>
+ </div>
 </section>
-
-<!-- FOOTER -->
-<footer class="footer">
-    <div class="container">
-        <div class="footer-main">
-            <div>
-                <div class="footer-brand">AETHER</div>
-                <p class="footer-tagline">
-                    Independent software for the next generation
-                    of digital creation and intelligence.
-                </p>
-            </div>
-
-            <div class="footer-column">
-                <span class="heading">PRODUCTS</span>
-                <a href="/vidclips">VidClips</a>
-                <a href="/matrix">Matrix</a>
-                <a href="/core">Core</a>
-            </div>
-
-            <div class="footer-column">
-                <span class="heading">RESOURCES</span>
-                <a href="/ecosys">Ecosystem</a>
-                <a href="#about">Manifesto</a>
-            </div>
-
-            <div class="footer-column">
-                <span class="heading">CONNECT</span>
-                <a href="/contact">Contact ↗</a>
-                <a href="#">Twitter / X ↗</a>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <span>© 2026 AETHER</span>
-            <span>BUILT FOR WHAT COMES NEXT</span>
-        </div>
-    </div>
-</footer>
-
+<section class="section final" id="contact" data-scene="7">
+ <div class="container final-inner">
+  <svg class="final-mark" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M40 4 76 40 40 76 4 40 40 4Z" stroke="currentColor" stroke-width="1.2"/><path d="M40 18v44M18 40h44" stroke="currentColor" opacity=".55"/><circle cx="40" cy="40" r="5" fill="currentColor"/></svg>
+  <div class="eyebrow" style="justify-content:center">08 / WHAT COMES NEXT</div>
+  <h2>AETHER</h2><div class="tagline">BUILDING WHAT COMES NEXT.</div>
+  <p>Explore the possibilities. Discover the ecosystem. Be part of what comes next.</p>
+  <div class="final-actions"><a class="button" href="#ecosystem"><span>Explore the ecosystem</span><span class="arrow">↘</span></a><a class="button secondary" href="https://aether.isroot.in/"><span>Visit Aether</span><span class="arrow">↗</span></a><a class="button secondary" href="https://aether.isroot.in/contact"><span>Get in touch</span><span class="arrow">↗</span></a></div>
+ </div>
+</section>
 </main>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-main">
+   <div class="footer-brand"><div class="footer-logo">AETHER</div><p class="footer-description">Independent software for the next generation of digital creation and intelligence.</p></div>
+   <div class="footer-col"><h4>EXPLORE</h4><a href="#about">About Aether</a><a href="#philosophy">Philosophy</a><a href="#ecosystem">Ecosystem</a><a href="#products">Products</a></div>
+   <div class="footer-col"><h4>PRODUCTS</h4><a href="https://aether.isroot.in/vidclips">VidClips ↗</a><a href="https://aether.isroot.in/matrix">Matrix ↗</a><a href="https://aether.isroot.in/core">Core ↗</a></div>
+   <div class="footer-col"><h4>CONNECT</h4><a href="https://account.aether.isroot.in/" target="_blank" rel="noopener">Aether Accounts ↗</a><a href="https://aether.isroot.in/contact">Contact ↗</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 AETHER</span><span>INDEPENDENT TECHNOLOGY / BUILT FOR WHAT COMES NEXT</span></div>
+ </div>
+</footer>
 </div>
-
-<!-- Three.js & GSAP UMD Libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-<script>
-/* NAVIGATION BLUR */
-window.addEventListener("scroll", () => {
-    const nav = document.getElementById("nav");
-    if (window.scrollY > 30) {
-        nav.classList.add("scrolled");
-    } else {
-        nav.classList.remove("scrolled");
-    }
-});
-
-/* SCROLL REVEALS WITH FALLBACK */
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-        }
-    });
-}, { threshold: 0.1 });
-
-document.querySelectorAll(".reveal").forEach(el => {
-    observer.observe(el);
-    // Ensure visibility if already in viewport
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
-        el.classList.add("visible");
-    }
-});
-
-/* CURSOR LIGHT */
-const glow = document.getElementById("cursorGlow");
-let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
-
-window.addEventListener("mousemove", e => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-});
-
-function animateGlow() {
-    glowX += (mouseX - glowX) * 0.08;
-    glowY += (mouseY - glowY) * 0.08;
-    if (glow) {
-        glow.style.left = glowX + "px";
-        glow.style.top = glowY + "px";
-    }
-    requestAnimationFrame(animateGlow);
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas=document.getElementById('world');
+const isMobile=window.matchMedia('(max-width: 700px)').matches;
+let renderer,scene,camera,worldGroup,raf=0;
+if(!reduceMotion && canvas){
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!isMobile,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isMobile?1.25:1.7));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setClearColor(0x05060b,0);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(48,window.innerWidth/window.innerHeight,.1,100);
+  camera.position.set(0,0,12);
+  worldGroup=new THREE.Group();scene.add(worldGroup);
+  const ambient=new THREE.AmbientLight(0x8194ff,.75);scene.add(ambient);
+  const key=new THREE.PointLight(0x789eff,30,30);key.position.set(3,4,5);scene.add(key);
+  const violet=new THREE.PointLight(0x895bff,22,25);violet.position.set(-5,-2,-1);scene.add(violet);
+  const geometry=new THREE.IcosahedronGeometry(2.05,1);
+  const material=new THREE.MeshPhysicalMaterial({color:0x8faaff,metalness:.72,roughness:.22,transparent:true,opacity:.5,wireframe:true});
+  const shell=new THREE.Mesh(geometry,material);worldGroup.add(shell);
+  const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55,2),new THREE.MeshBasicMaterial({color:0x839dff,wireframe:true,transparent:true,opacity:.14}));worldGroup.add(inner);
+  const ringMat=new THREE.MeshBasicMaterial({color:0xa5baff,transparent:true,opacity:.45});
+  for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.8+i*.38,.008,6,160),ringMat.clone());ring.rotation.set(.8+i*.5,.35+i*.7,.2);worldGroup.add(ring)}
+  const count=isMobile?500:1150;const positions=new Float32Array(count*3);
+  for(let i=0;i<count;i++){const r=5+Math.random()*15;const a=Math.random()*Math.PI*2;const z=(Math.random()-.5)*22;positions[i*3]=Math.cos(a)*r;positions[i*3+1]=Math.sin(a)*r;positions[i*3+2]=z}
+  const pGeo=new THREE.BufferGeometry();pGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xb8c8ff,size:.025,transparent:true,opacity:.72,sizeAttenuation:true}));worldGroup.add(particles);
+  const shardMat=new THREE.MeshStandardMaterial({color:0x91aaff,metalness:.8,roughness:.28,transparent:true,opacity:.6,wireframe:true});
+  for(let i=0;i<(isMobile?7:15);i++){const shard=new THREE.Mesh(new THREE.OctahedronGeometry(.25+Math.random()*.7,0),shardMat.clone());const angle=i/15*Math.PI*2;shard.position.set(Math.cos(angle)*(4+Math.random()*2),Math.sin(angle)*(3+Math.random()*2),(Math.random()-.5)*5);shard.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);worldGroup.add(shard)}
+  let scroll=0,mouseX=0,mouseY=0,targetX=0,targetY=0;
+  window.addEventListener('scroll',()=>{scroll=window.scrollY/Math.max(1,document.body.scrollHeight-window.innerHeight)},{passive:true});
+  window.addEventListener('pointermove',e=>{mouseX=(e.clientX/window.innerWidth-.5)*.5;mouseY=(e.clientY/window.innerHeight-.5)*.35},{passive:true});
+  const clock=new THREE.Clock();
+  const render=()=>{raf=requestAnimationFrame(render);const t=clock.getElapsedTime();targetX+=(mouseX-targetX)*.025;targetY+=(mouseY-targetY)*.025;worldGroup.rotation.y=t*.035+targetX+scroll*1.05;worldGroup.rotation.x=Math.sin(t*.12)*.08+targetY+scroll*.28;shell.rotation.z=t*.035;inner.rotation.y=-t*.05;worldGroup.position.y=Math.sin(t*.2)*.12-scroll*1.6;worldGroup.position.x=targetX*.9-scroll*.65;const scale=1+Math.sin(t*.22)*.035-scroll*.25;worldGroup.scale.setScalar(Math.max(.65,scale));camera.position.z=12+scroll*3.5;renderer.render(scene,camera)};
+  render();
+  window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight)},{passive:true});
+ }catch(e){canvas.style.display='none'}
 }
-animateGlow();
-
-/* THREE.JS SCROLL TIMELINE ANIMATION */
-try {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const container = document.getElementById('webgl-container');
-    const scene = new THREE.Scene();
-
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 0, 30);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
-
-    const particleCount = 10000;
-    const geometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(particleCount * 3);
-    const targetPositions1 = new Float32Array(particleCount * 3);
-    const targetPositions2 = new Float32Array(particleCount * 3);
-    const targetPositions3 = new Float32Array(particleCount * 3);
-
-    for (let i = 0; i < particleCount * 3; i += 3) {
-      const u = Math.random();
-      const v = Math.random();
-      const theta = u * 2.0 * Math.PI;
-      const phi = Math.acos(2.0 * v - 1.0);
-      const r = 12 * Math.cbrt(Math.random());
-
-      positions[i] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i+1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i+2] = r * Math.cos(phi);
-
-      const layer = Math.floor(Math.random() * 5);
-      const zOffset = (layer - 2) * 3;
-      targetPositions1[i] = (Math.random() - 0.5) * 22;
-      targetPositions1[i+1] = (Math.random() - 0.5) * 14;
-      targetPositions1[i+2] = zOffset + (Math.random() - 0.5) * 1;
-
-      targetPositions2[i] = (Math.random() - 0.5) * 18;
-      targetPositions2[i+1] = (Math.random() - 0.5) * 18;
-      targetPositions2[i+2] = (Math.random() - 0.5) * 6;
-
-      const t = Math.random();
-      if (t < 0.4) {
-        targetPositions3[i] = -4 + (Math.random() - 0.5) * 1.5;
-        targetPositions3[i+1] = -8 + t * 20 + (Math.random() - 0.5) * 1;
-        targetPositions3[i+2] = (Math.random() - 0.5) * 3;
-      } else if (t < 0.8) {
-        targetPositions3[i] = 4 + (Math.random() - 0.5) * 1.5;
-        targetPositions3[i+1] = 12 - t * 20 + (Math.random() - 0.5) * 1;
-        targetPositions3[i+2] = (Math.random() - 0.5) * 3;
-      } else {
-        targetPositions3[i] = (Math.random() - 0.5) * 6;
-        targetPositions3[i+1] = (Math.random() - 0.5) * 1.5;
-        targetPositions3[i+2] = (Math.random() - 0.5) * 3;
-      }
-    }
-
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
-    const particleMaterial = new THREE.PointsMaterial({
-      color: 0x00ffcc,
-      size: 0.12,
-      transparent: true,
-      opacity: 0.8,
-      blending: THREE.AdditiveBlending
-    });
-
-    const particleSystem = new THREE.Points(geometry, particleMaterial);
-    scene.add(particleSystem);
-
-    let scrollProgress = 0;
-    let targetProgress = 0;
-
-    ScrollTrigger.create({
-      trigger: "body",
-      start: "top top",
-      end: "bottom bottom",
-      scrub: 1,
-      onUpdate: (self) => {
-        targetProgress = self.progress;
-      }
-    });
-
-    let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0;
-    window.addEventListener('mousemove', (e) => {
-      targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.4;
-      targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
-    });
-
-    const posAttr = geometry.attributes.position;
-    const clock = new THREE.Clock();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      const time = clock.getElapsedTime();
-
-      scrollProgress += (targetProgress - scrollProgress) * 0.08;
-      mouseX += (targetMouseX - mouseX) * 0.05;
-      mouseY += (targetMouseY - mouseY) * 0.05;
-
-      camera.position.x = mouseX * 4 + Math.sin(time * 0.2) * 1;
-      camera.position.y = -mouseY * 4 + Math.cos(time * 0.2) * 1;
-      camera.lookAt(0, 0, 0);
-
-      const positionsArray = posAttr.array;
-      for (let i = 0; i < particleCount; i++) {
-        const i3 = i * 3;
-        let tx, ty, tz;
-
-        if (scrollProgress < 0.33) {
-          const p = scrollProgress / 0.33;
-          tx = positions[i3] + (targetPositions1[i3] - positions[i3]) * p;
-          ty = positions[i3+1] + (targetPositions1[i3+1] - positions[i3+1]) * p;
-          tz = positions[i3+2] + (targetPositions1[i3+2] - positions[i3+2]) * p;
-        } else if (scrollProgress < 0.66) {
-          const p = (scrollProgress - 0.33) / 0.33;
-          tx = targetPositions1[i3] + (targetPositions2[i3] - targetPositions1[i3]) * p;
-          ty = targetPositions1[i3+1] + (targetPositions2[i3+1] - targetPositions1[i3+1]) * p;
-          tz = targetPositions1[i3+2] + (targetPositions2[i3+2] - targetPositions1[i3+2]) * p;
-        } else {
-          const p = (scrollProgress - 0.66) / 0.34;
-          tx = targetPositions2[i3] + (targetPositions3[i3] - targetPositions2[i3]) * p;
-          ty = targetPositions2[i3+1] + (targetPositions3[i3+1] - targetPositions2[i3+1]) * p;
-          tz = targetPositions2[i3+2] + (targetPositions3[i3+2] - targetPositions2[i3+2]) * p;
-        }
-
-        positionsArray[i3] = tx + Math.sin(time + i) * 0.04;
-        positionsArray[i3+1] = ty + Math.cos(time + i) * 0.04;
-        positionsArray[i3+2] = tz;
-      }
-
-      posAttr.needsUpdate = true;
-      particleSystem.rotation.y = time * 0.05 + scrollProgress * Math.PI;
-
-      renderer.render(scene, camera);
-    }
-
-    animate();
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-} catch(err) {
-    console.error("WebGL / GSAP Error:", err);
+if(window.gsap && window.ScrollTrigger){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.utils.toArray('.reveal').forEach((el)=>gsap.to(el,{opacity:1,y:0,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
+ gsap.to('.hero-copy',{y:90,opacity:.18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+ gsap.utils.toArray('.product-art').forEach((art,i)=>gsap.fromTo(art,{rotateY:i%2===0?-5:5,y:55},{rotateY:0,y:0,ease:'none',scrollTrigger:{trigger:art,start:'top bottom',end:'center center',scrub:1}}));
+ gsap.utils.toArray('.principle').forEach((el,i)=>gsap.fromTo(el,{y:35,opacity:.3},{y:0,opacity:1,duration:.8,delay:i*.05,scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
 }
+const nav=document.getElementById('nav'),navLinks=document.getElementById('navLinks'),menu=document.getElementById('menuToggle');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>24),{passive:true});
+menu.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+const sections=[...document.querySelectorAll('main section[id]')];
+if('IntersectionObserver'in window){const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>activeObserver.observe(s))}
+if(reduceMotion){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'))}
 </script>
-
 </body>
 </html>
